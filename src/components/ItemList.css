@@ -1,0 +1,30 @@
+.item-list {
+  text-align: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.item span.completed {
+  text-decoration: line-through;
+}
+
+button.delete {
+  background: lightseagreen;
+  color: white;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+}
+
+button.edit {
+  background: lightsalmon;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+}

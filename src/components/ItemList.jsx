@@ -30,7 +30,7 @@ export default function ItemList() {
   return (
     <div className="table-container">
       {filteredList.length === 0 ? (
-        <p>No tasks to show.</p>
+        <p>No tasks to show</p>
       ) : (
         <table className="task-table">
           <thead>
@@ -49,53 +49,41 @@ export default function ItemList() {
                 <td>{item.id}</td>
                 <td>
                   {editId === item.id ? (
-                    <input
-                      value={editName}
-                      onChange={(e) => setEditName(e.target.value)}
-                    />
+                    <input value={editName}
+                      onChange={(e) => setEditName(e.target.value)}/>
                   ) : (
                     item.name
                   )}
                 </td>
                 <td>
                   {editId === item.id ? (
-                    <input
-                      value={editDesc}
-                      onChange={(e) => setEditDesc(e.target.value)}
-                    />
+                    <input value={editDesc}
+                      onChange={(e) => setEditDesc(e.target.value)}/>
                   ) : (
                     item.description
                   )}
                 </td>
                 <td>
-                  <input
-                    type="checkbox"
+                  <input type="checkbox"
                     checked={item.completed}
-                    onChange={() => dispatch(toggleStatus(item.id))}
-                  />
+                    onChange={() => dispatch(toggleStatus(item.id))}/>
                 </td>
                 <td>
                   {editId === item.id ? (
-                    <button
-                      className="save-btn"
-                      onClick={() => handleSave(item.id)}
-                    >
+                    <button className="save-btn"
+                      onClick={() => handleSave(item.id)}>
                       Save
                     </button>
                   ) : (
-                    <button
-                      className="edit-btn"
-                      onClick={() => handleEdit(item)}
-                    >
+                    <button className="edit-btn"
+                      onClick={() => handleEdit(item)}>
                       Edit
                     </button>
                   )}
                 </td>
                 <td>
-                  <button
-                    onClick={() => dispatch(deleteItem(item.id))}
-                    className="delete-btn"
-                  >
+                  <button onClick={() => dispatch(deleteItem(item.id))}
+                    className="delete-btn">
                     Delete
                   </button>
                 </td>

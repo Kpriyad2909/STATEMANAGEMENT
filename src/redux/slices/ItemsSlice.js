@@ -67,7 +67,5 @@ const itemsSlice = createSlice({
   },
 });
 
-export const { addItem, deleteItem, editItem, toggleStatus, setFilter } =
-  itemsSlice.actions;
-
+export const { addItem, deleteItem, editItem, toggleStatus, setFilter } = itemsSlice.actions;
 export default itemsSlice.reducer;

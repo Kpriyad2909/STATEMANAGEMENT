@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { deleteItem, editItem, toggleStatus } from "../redux/slices/ItemsSlice";
+import { deleteItem, toggleStatus, editItem } from "../redux/slices/ItemsSlice";
 import "./ItemList.css";
 
 export default function ItemList() {
   const dispatch = useDispatch();
   const { list, filter } = useSelector((state) => state.items);
   const [editId, setEditId] = useState(null);
-  const [editText, setEditText] = useState("");
+  const [editName, setEditName] = useState("");
+  const [editDesc, setEditDesc] = useState("");
 
   const filteredList = list.filter((item) => {
     if (filter === "completed") return item.completed;
@@ -15,55 +16,94 @@ export default function ItemList() {
     return true;
   });
 
-  return (
-    <div className="item-list">
-      {filteredList.length === 0 && <p>No Tasks to Show.</p>}
+  const handleEdit = (item) => {
+    setEditId(item.id);
+    setEditName(item.name);
+    setEditDesc(item.description);
+  };
 
-      {filteredList.map((item) => (
-        <div key={item.id} className="item">
-          <input
-            type="checkbox"
-            checked={item.completed}
-            onChange={() => dispatch(toggleStatus(item.id))}
-          />
-          {editId === item.id ? (
-            <>
-              <input
-                type="text"
-                value={editText}
-                onChange={(e) => setEditText(e.target.value)}
-              />
-              <button
-                onClick={() => {
-                  dispatch(editItem({ id: item.id, newText: editText }));
-                  setEditId(null);
-                }}
-              >
-                Save
-              </button>
-            </>
-          ) : (
-            <span className={item.completed ? "completed" : ""}>
-              {item.text}
-            </span>
-          )}
-          <button
-            onClick={() => dispatch(deleteItem(item.id))}
-            className="delete"
-          >
-            Delete
-          </button>
-          <button
-            onClick={() => {
-              setEditId(item.id);
-              setEditText(item.text);
-            }}
-            className="edit"
-          >
-            Edit
-          </button>
-        </div>
-      ))}
+  const handleSave = (id) => {
+    dispatch(editItem({ id, name: editName, description: editDesc }));
+    setEditId(null);
+  };
+
+  return (
+    <div className="table-container">
+      {filteredList.length === 0 ? (
+        <p>No tasks to show.</p>
+      ) : (
+        <table className="task-table">
+          <thead>
+            <tr>
+              <th>Task ID</th>
+              <th>Task Name</th>
+              <th>Task Description</th>
+              <th>Task Status</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredList.map((item) => (
+              <tr key={item.id}>
+                <td>{item.id}</td>
+                <td>
+                  {editId === item.id ? (
+                    <input
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                    />
+                  ) : (
+                    item.name
+                  )}
+                </td>
+                <td>
+                  {editId === item.id ? (
+                    <input
+                      value={editDesc}
+                      onChange={(e) => setEditDesc(e.target.value)}
+                    />
+                  ) : (
+                    item.description
+                  )}
+                </td>
+                <td>
+                  <input
+                    type="checkbox"
+                    checked={item.completed}
+                    onChange={() => dispatch(toggleStatus(item.id))}
+                  />
+                </td>
+                <td>
+                  {editId === item.id ? (
+                    <button
+                      className="save-btn"
+                      onClick={() => handleSave(item.id)}
+                    >
+                      Save
+                    </button>
+                  ) : (
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEdit(item)}
+                    >
+                      Edit
+                    </button>
+                  )}
+                </td>
+                <td>
+                  <button
+                    onClick={() => dispatch(deleteItem(item.id))}
+                    className="delete-btn"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 }

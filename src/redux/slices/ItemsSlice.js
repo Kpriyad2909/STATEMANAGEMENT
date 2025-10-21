@@ -31,10 +31,12 @@ const itemsSlice = createSlice({
   initialState,
   reducers: {
     addItem: (state, action) => {
+      const { name, description } = action.payload;
       const newItem = {
         id: Date.now(),
-        text: action.payload,
-        completed: false, 
+        name,
+        description,
+        completed: false,
       };
       state.list.push(newItem);
       saveState(state);
@@ -44,10 +46,11 @@ const itemsSlice = createSlice({
       saveState(state);
     },
     editItem: (state, action) => {
-      const { id, newText } = action.payload;
+      const { id, name, description } = action.payload;
       const item = state.list.find((i) => i.id === id);
       if (item) {
-        item.text = newText;
+        item.name = name;
+        item.description = description;
         saveState(state);
       }
     },

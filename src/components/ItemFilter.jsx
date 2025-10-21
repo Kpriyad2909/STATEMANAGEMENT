@@ -9,22 +9,16 @@ export default function ItemFilter() {
 
   return (
     <div className="filter-container">
-      <button
-        onClick={() => dispatch(setFilter("all"))}
-        className={filter === "all" ? "active" : ""}
-      >
+      <button onClick={() => dispatch(setFilter("all"))}
+        className={filter === "all" ? "active" : ""}>
         All
       </button>
-      <button
-        onClick={() => dispatch(setFilter("completed"))}
-        className={filter === "completed" ? "active" : ""}
-      >
+      <button onClick={() => dispatch(setFilter("completed"))}
+        className={filter === "completed" ? "active" : ""}>
         Completed
       </button>
-      <button
-        onClick={() => dispatch(setFilter("pending"))}
-        className={filter === "pending" ? "active" : ""}
-      >
+      <button onClick={() => dispatch(setFilter("pending"))}
+        className={filter === "pending" ? "active" : ""}>
         Pending
       </button>
     </div>
